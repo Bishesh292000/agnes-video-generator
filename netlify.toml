@@ -1,0 +1,20 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Builds the Vue 3 + Vite frontend only. The Python (FastAPI) backend in this
+# repository doesn't run on Netlify and has to be hosted elsewhere.
+[build]
+  # The web app's package.json and package-lock.json live here. The root
+  # package.json is only the npm launcher for the Python app.
+  base = "frontend"
+  # `npm ci` is part of the command because not every build installs the
+  # dependencies in `base` first (deploys through the Netlify CLI don't).
+  command = "npm ci && npm run build"
+  # Relative to `base`: vite.config.ts writes the build to <repo root>/static.
+  publish = "../static"
+
+# The app is built with Vite's `base: '/static/'`, so every asset URL starts with
+# /static/, while the files sit at the root of the publish directory.
+[[redirects]]
+  from = "/static/*"
+  to = "/:splat"
+  status = 200
